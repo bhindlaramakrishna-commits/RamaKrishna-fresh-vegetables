@@ -1,0 +1,271 @@
+<!DOCTYPE html><html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8"><style>
+@charset "utf-8";
+
+:root { --forest: #123b2b; --leaf: #2f8b57; --lime: #d9f36a; --cream: #fffaf0; --ink: #1d3025; --muted: #6b7b70; --line: #e6ecdf; }
+
+* { box-sizing: border-box; }
+
+body { margin: 0px; background: var(--cream); color: var(--ink); font-family: Inter, Arial, sans-serif; }
+
+header { background: var(--forest); color: white; padding: 18px 5%; display: flex; align-items: center; justify-content: space-between; gap: 16px; position: sticky; top: 0px; z-index: 5; }
+
+.logo { font-weight: 900; font-size: 22px; letter-spacing: 1px; }
+
+.logo span { color: var(--lime); }
+
+.sublogo { font-size: 11px; color: rgb(213, 232, 218); letter-spacing: 2px; margin-top: 4px; }
+
+.lang button { border: 1px solid rgb(168, 200, 178); color: white; background: none; border-radius: 30px; padding: 8px 12px; margin-left: 4px; cursor: pointer; }
+
+.hero { padding: 58px 6% 52px; background: radial-gradient(circle at 85% 20%, rgb(217, 243, 106) 0px, rgb(217, 243, 106) 8%, transparent 8.5%), linear-gradient(120deg, rgb(232, 244, 220), rgb(255, 250, 240) 65%); display: grid; grid-template-columns: 1.2fr 0.8fr; align-items: center; gap: 20px; }
+
+.eyebrow { color: var(--leaf); font-weight: 800; letter-spacing: 2px; font-size: 12px; }
+
+.hero h1 { font-size: clamp(38px, 6vw, 68px); line-height: 1.02; color: var(--forest); margin: 14px 0px; }
+
+.hero p { font-size: 17px; line-height: 1.7; color: rgb(82, 99, 87); max-width: 550px; }
+
+.hero-art { font-size: clamp(95px, 18vw, 190px); text-align: center; filter: drop-shadow(rgba(69, 99, 43, 0.133) 0px 18px 12px); }
+
+.btn { display: inline-block; border: 0px; border-radius: 12px; padding: 14px 20px; font-weight: 800; text-decoration: none; cursor: pointer; }
+
+.btn-green { background: var(--forest); color: white; }
+
+.btn-lime { background: var(--lime); color: var(--forest); }
+
+.btn-outline { background: white; border: 1px solid var(--line); color: var(--forest); }
+
+.features { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 22px; }
+
+.pill { background: white; border: 1px solid var(--line); padding: 9px 13px; border-radius: 30px; font-size: 13px; }
+
+.wrap { max-width: 1120px; margin: auto; padding: 42px 5%; }
+
+.section-top { display: flex; justify-content: space-between; align-items: end; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+
+.section-top h2 { font-size: 30px; color: var(--forest); margin: 5px 0px; }
+
+.section-top p { color: var(--muted); margin: 0px; }
+
+.products { display: grid; grid-template-columns: repeat(auto-fit, minmax(205px, 1fr)); gap: 16px; }
+
+.card { background: white; border: 1px solid var(--line); border-radius: 18px; padding: 18px; box-shadow: rgba(24, 59, 36, 0.063) 0px 8px 22px; transition: 0.2s; }
+
+.card:hover { transform: translateY(-3px); }
+
+.food { height: 105px; border-radius: 14px; background: rgb(241, 247, 233); display: grid; place-items: center; font-size: 58px; }
+
+.card h3 { margin: 13px 0px 5px; color: var(--forest); }
+
+.price { color: var(--leaf); font-weight: 900; margin: 8px 0px 12px; }
+
+.qtyrow { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+.qtyrow input { width: 78px; border: 1px solid var(--line); padding: 9px; border-radius: 9px; }
+
+.add { width: 100%; margin-top: 12px; background: var(--forest); color: white; border: 0px; border-radius: 10px; padding: 11px; font-weight: 800; cursor: pointer; }
+
+.checkout { background: var(--forest); color: white; border-radius: 24px; padding: 26px; margin-top: 38px; display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+
+.checkout h2 { margin-top: 0px; }
+
+.muted-light { color: rgb(201, 221, 206); font-size: 14px; line-height: 1.6; }
+
+.cartbox { background: rgb(29, 74, 53); border-radius: 15px; padding: 16px; }
+
+.cartbox ul { padding-left: 20px; }
+
+.total { font-size: 20px; font-weight: 900; color: var(--lime); }
+
+.formrow { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0px; }
+
+.formrow input, .formrow textarea { width: 100%; padding: 12px; border: 1px solid rgb(217, 228, 216); border-radius: 10px; font: inherit; }
+
+.formrow textarea { grid-column: 1 / -1; min-height: 70px; resize: vertical; }
+
+.paychoice { display: grid; gap: 10px; margin: 15px 0px; }
+
+.payoption { border: 1px solid rgb(84, 118, 96); border-radius: 12px; padding: 13px; display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+
+.payoption input { margin-top: 4px; accent-color: var(--lime); }
+
+.payoption b { display: block; }
+
+.payoption small { color: rgb(201, 221, 206); display: block; margin-top: 4px; line-height: 1.4; }
+
+.checkout .btn { width: 100%; margin-top: 8px; }
+
+.notice { font-size: 12px; color: rgb(201, 221, 206); line-height: 1.5; margin-top: 10px; }
+
+.owner { margin-top: 28px; background: white; border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
+
+.owner summary { font-weight: 800; color: var(--forest); cursor: pointer; }
+
+.owner-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 14px 0px; }
+
+.owner-grid label { font-size: 13px; }
+
+.owner-grid input { width: 100%; padding: 9px; border: 1px solid var(--line); border-radius: 8px; margin-top: 5px; }
+
+footer { background: rgb(12, 42, 29); color: white; padding: 28px 5%; text-align: center; line-height: 1.8; }
+
+.footnote { font-size: 12px; color: rgb(201, 221, 206); }
+
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; text-align: center; padding-top: 40px; }
+  .hero p { margin-left: auto; margin-right: auto; }
+  .hero-art { order: -1; }
+  .checkout { grid-template-columns: 1fr; }
+  .formrow { grid-template-columns: 1fr; }
+  header { position: static; }
+  .logo { font-size: 18px; }
+}
+</style>
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#123b2b">
+<title>RAMAKRISHNA FRESH VEGETABLES | BHEL LIG</title>
+
+</head>
+<body>
+<header>
+ <div><div class="logo">🥬 RAMAKRISHNA <span>FRESH VEGETABLES</span></div><div class="sublogo">FARM FRESH • DAILY FRESH</div></div>
+ <div class="lang"><button>EN</button><button>తెలుగు</button></div>
+</header>
+<section class="hero">
+ <div>
+  <div class="eyebrow" data-en="FRESHNESS YOU CAN TRUST" data-te="నమ్మకమైన తాజాదనం">FRESHNESS YOU CAN TRUST</div>
+  <h1 data-en="Good food starts with fresh vegetables." data-te="తాజా కూరగాయలతో ఆరోగ్యకరమైన ఆహారం.">Good food starts with fresh vegetables.</h1>
+  <p data-en="Pick your daily vegetables from our simple online store. Add to cart and order directly through WhatsApp." data-te="మా ఆన్‌లైన్ స్టోర్‌లో మీకు కావాల్సిన కూరగాయలు ఎంచుకోండి. కార్ట్‌లో వేసి వాట్సాప్ ద్వారా ఆర్డర్ చేయండి.">Pick your daily vegetables from our simple online store. Add to cart and order directly through WhatsApp.</p>
+  <a class="btn btn-green" href="https://heroic-axolotl-d6f294.netlify.app/#shop" data-en="Explore vegetables →" data-te="కూరగాయలు చూడండి →">Explore vegetables →</a>
+  <div class="features"><span class="pill">📍 BHEL LIG</span><span class="pill">🚚 Home delivery*</span><span class="pill">💵 Cash on delivery</span></div>
+ </div>
+ <div class="hero-art">🥦🥕🍅</div>
+</section>
+<main class="wrap" id="shop">
+ <div class="section-top"><div><div class="eyebrow" data-en="HANDPICKED FOR YOU" data-te="మీ కోసం ఎంపిక చేసినవి">HANDPICKED FOR YOU</div><h2 data-en="Shop fresh vegetables" data-te="తాజా కూరగాయలు కొనండి">Shop fresh vegetables</h2><p data-en="Choose quantity in kilograms." data-te="కిలోలలో పరిమాణం ఎంచుకోండి.">Choose quantity in kilograms.</p></div></div>
+ <div class="products" id="products"><article class="card"><div class="food">🍅</div><h3>Tomato</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-tomato" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🧅</div><h3>Onion</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-onion" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🥔</div><h3>Potato</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-potato" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🥕</div><h3>Carrot</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-carrot" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🍆</div><h3>Brinjal</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-brinjal" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🌶️</div><h3>Green chilli</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-chilli" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🥒</div><h3>Cucumber</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-cucumber" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🥬</div><h3>Cabbage</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-cabbage" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🫛</div><h3>Okra</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-okra" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🍋</div><h3>Lemon</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-lemon" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🫘</div><h3>Green beans</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-beans" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🟣</div><h3>Beetroot</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-beetroot" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🥦</div><h3>Cauliflower</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-cauliflower" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🫑</div><h3>Capsicum</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-capsicum" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🎃</div><h3>Pumpkin</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-pumpkin" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🥒</div><h3>Bottle gourd</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-bottle_gourd" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🥒</div><h3>Ridge gourd</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-ridge_gourd" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🥬</div><h3>Bitter gourd</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-bitter_gourd" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🌿</div><h3>Drumstick</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-drumstick" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🍌</div><h3>Raw banana</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-raw_banana" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🍠</div><h3>Sweet potato</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-sweet_potato" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🥕</div><h3>Radish</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-radish" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🥬</div><h3>Spinach</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-spinach" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🌿</div><h3>Coriander leaves</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-coriander" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🌱</div><h3>Mint leaves</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-mint" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🍃</div><h3>Curry leaves</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-curry_leaves" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🌱</div><h3>Spring onion</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-spring_onion" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🌽</div><h3>Sweet corn</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-corn" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🥭</div><h3>Raw mango</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-raw_mango" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article><article class="card"><div class="food">🟢</div><h3>Green peas</h3><div class="price">Price to confirm</div><div class="qtyrow"><span>Quantity (kg)</span><input id="qty-green_peas" type="number" min="0.5" step="0.5" value="1"></div><button class="add">＋ Add to basket</button></article></div>
+ <section class="checkout" id="checkout">
+  <div>
+   <h2 data-en="Your basket" data-te="మీ షాపింగ్ కార్ట్">Your basket</h2>
+   <div class="cartbox"><div id="cartitems">Your cart is empty.</div><div class="total" id="total"></div></div>
+   <p class="muted-light" data-en="Prices marked as 'confirm' will be confirmed by our shop before your order is accepted." data-te="ధర నిర్ధారించాలి అని ఉన్న వస్తువుల ధరను ఆర్డర్ అంగీకరించే ముందు మా షాప్ నిర్ధారిస్తుంది.">Prices marked as 'confirm' will be confirmed by our shop before your order is accepted.</p>
+  </div>
+  <div>
+   <h2 data-en="Delivery details" data-te="డెలివరీ వివరాలు">Delivery details</h2>
+   <div class="formrow"><input id="customer" placeholder="Your name / మీ పేరు"><input id="phone" placeholder="Phone number / ఫోన్ నంబర్" inputmode="tel"><textarea id="address" placeholder="Full delivery address / పూర్తి చిరునామా"></textarea></div>
+   <h3 data-en="Choose payment method" data-te="చెల్లింపు విధానం ఎంచుకోండి">Choose payment method</h3>
+   <div class="paychoice">
+    <label class="payoption"><input type="radio" name="payment" value="Cash on Delivery" checked=""><span><b>💵 <span data-en="Cash on Delivery (COD)" data-te="వస్తువు అందుకున్నాక నగదు చెల్లింపు">Cash on Delivery (COD)</span></b><small data-en="Pay cash when your vegetables arrive." data-te="కూరగాయలు అందుకున్నప్పుడు నగదు చెల్లించండి.">Pay cash when your vegetables arrive.</small></span></label>
+    <label class="payoption"><input type="radio" name="payment" value="Online payment - request payment link"><span><b>📱 <span data-en="Online payment" data-te="ఆన్‌లైన్ చెల్లింపు">Online payment</span></b><small data-en="Request a secure UPI/payment link from the shop on WhatsApp. Do not send card PIN or OTP." data-te="వాట్సాప్‌లో షాప్‌ను సురక్షిత UPI/పేమెంట్ లింక్ కోసం అడగండి. కార్డ్ PIN లేదా OTP పంపవద్దు.">Request a secure UPI/payment link from the shop on WhatsApp. Do not send card PIN or OTP.</small></span></label>
+   </div>
+   <button class="btn btn-lime" data-en="Continue to WhatsApp order" data-te="వాట్సాప్ ద్వారా ఆర్డర్ కొనసాగించండి">Continue to WhatsApp order</button>
+   <div class="notice" data-en="Online payment is not activated on this demo website. The shop must connect a verified payment gateway/UPI provider before accepting online payments. Delivery availability and final total are confirmed by the shop." data-te="ఈ డెమో వెబ్‌సైట్‌లో ఆన్‌లైన్ చెల్లింపు ఇంకా యాక్టివ్ కాలేదు. ఆన్‌లైన్ చెల్లింపులు స్వీకరించడానికి షాప్ ధృవీకరించిన పేమెంట్ గేట్‌వే/UPI సేవను కనెక్ట్ చేయాలి. డెలివరీ మరియు తుది మొత్తం షాప్ నిర్ధారిస్తుంది.">Online payment is not activated on this demo website. The shop must connect a verified payment gateway/UPI provider before accepting online payments. Delivery availability and final total are confirmed by the shop.</div>
+  </div>
+ </section>
+ <details class="owner"><summary data-en="Shop owner: Edit vegetable prices" data-te="షాప్ యజమాని: కూరగాయల ధరలు మార్చండి">Shop owner: Edit vegetable prices</summary>
+  <p class="footnote" style="color:#637368" data-en="Set prices per kg. They are saved only in this browser on this device." data-te="కిలో ధరలు నమోదు చేయండి. ఈ పరికరంలోని ఈ బ్రౌజర్‌లో మాత్రమే సేవ్ అవుతాయి.">Set prices per kg. They are saved only in this browser on this device.</p>
+  <div class="owner-grid" id="priceEditor"><label>Tomato ₹/kg<input id="price-tomato" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Onion ₹/kg<input id="price-onion" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Potato ₹/kg<input id="price-potato" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Carrot ₹/kg<input id="price-carrot" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Brinjal ₹/kg<input id="price-brinjal" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Green chilli ₹/kg<input id="price-chilli" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Cucumber ₹/kg<input id="price-cucumber" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Cabbage ₹/kg<input id="price-cabbage" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Okra ₹/kg<input id="price-okra" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Lemon ₹/kg<input id="price-lemon" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Green beans ₹/kg<input id="price-beans" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Beetroot ₹/kg<input id="price-beetroot" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Cauliflower ₹/kg<input id="price-cauliflower" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Capsicum ₹/kg<input id="price-capsicum" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Pumpkin ₹/kg<input id="price-pumpkin" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Bottle gourd ₹/kg<input id="price-bottle_gourd" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Ridge gourd ₹/kg<input id="price-ridge_gourd" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Bitter gourd ₹/kg<input id="price-bitter_gourd" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Drumstick ₹/kg<input id="price-drumstick" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Raw banana ₹/kg<input id="price-raw_banana" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Sweet potato ₹/kg<input id="price-sweet_potato" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Radish ₹/kg<input id="price-radish" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Spinach ₹/kg<input id="price-spinach" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Coriander leaves ₹/kg<input id="price-coriander" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Mint leaves ₹/kg<input id="price-mint" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Curry leaves ₹/kg<input id="price-curry_leaves" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Spring onion ₹/kg<input id="price-spring_onion" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Sweet corn ₹/kg<input id="price-corn" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Raw mango ₹/kg<input id="price-raw_mango" type="number" min="0" step="0.5" value="" placeholder="Set price"></label><label>Green peas ₹/kg<input id="price-green_peas" type="number" min="0" step="0.5" value="" placeholder="Set price"></label></div><button type="button" class="btn btn-green" data-en="Save prices" data-te="ధరలు సేవ్ చేయండి">Save prices</button>
+ </details>
+</main>
+<footer><b>RAMAKRISHNA FRESH VEGETABLES</b><br>BHEL LIG · WhatsApp: <a href="https://wa.me/919492684402?text=Hello%20Ramakrishna%20Fresh%20Vegetables%2C%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener">9492684402</a><br>Online payment enquiries: 9989459302<br><span data-en="Fresh vegetables, friendly service." data-te="తాజా కూరగాయలు, మంచి సేవ.">Fresh vegetables, friendly service.</span><div class="footnote">*Delivery area, charges and availability to be confirmed with the shop.</div><p><a class="btn btn-green" href="https://wa.me/919492684402?text=Hello%20Ramakrishna%20Fresh%20Vegetables%2C%20I%20want%20to%20place%20an%20order." target="_blank" rel="noopener">💬 Order on WhatsApp · 9492684402</a></p></footer>
+
+
+
+<script>
+(function(){
+  const keys = ['tomato','onion','potato','carrot','brinjal','chilli','cucumber','cabbage','okra','lemon','beans','beetroot','cauliflower','capsicum','pumpkin','bottle_gourd','ridge_gourd','bitter_gourd','drumstick','raw_banana','sweet_potato','radish','spinach','coriander','mint','curry_leaves','spring_onion','corn','raw_mango','green_peas'];
+  const storageKey = 'ramakrishna_fresh_vegetables_prices_v1';
+  const readPrices = () => { try { return JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch(e) { return {}; } };
+  let prices = readPrices();
+  function showPrices(){
+    keys.forEach(k => {
+      const input = document.getElementById('price-'+k);
+      const card = document.getElementById('qty-'+k);
+      const priceEl = card && card.closest('.card') && card.closest('.card').querySelector('.price');
+      if (input && prices[k] !== undefined) input.value = prices[k];
+      if (priceEl) priceEl.textContent = (prices[k] !== undefined && prices[k] !== '') ? '₹' + Number(prices[k]).toFixed(2).replace(/\.00$/,'') + ' / kg' : 'Price to confirm';
+    });
+  }
+  const editor = document.getElementById('priceEditor');
+  const saveBtn = document.querySelector('.owner .btn');
+  if (saveBtn) saveBtn.addEventListener('click', function(){
+    const next = {};
+    keys.forEach(k => {
+      const el = document.getElementById('price-'+k);
+      if (el && el.value.trim() !== '') next[k] = Math.max(0, Number(el.value));
+    });
+    prices = next;
+    localStorage.setItem(storageKey, JSON.stringify(prices));
+    showPrices();
+    let msg = document.getElementById('price-save-status');
+    if (!msg) { msg = document.createElement('p'); msg.id='price-save-status'; msg.setAttribute('role','status'); saveBtn.insertAdjacentElement('afterend',msg); }
+    msg.textContent = 'ధరలు ఈ ఫోన్‌లో సేవ్ అయ్యాయి. కస్టమర్లకు కూడా కొత్త ధరలు కనిపించాలంటే వెబ్‌సైట్‌కు షేర్డ్ డేటాబేస్ కనెక్ట్ చేయాలి.';
+    msg.style.color = '#2f8b57'; msg.style.fontWeight='700';
+  });
+  showPrices();
+
+  // Quantity and basket
+  const cart = {};
+  const names = {};
+  document.querySelectorAll('.products .card').forEach(card => {
+    const title = card.querySelector('h3')?.textContent.trim();
+    const qty = card.querySelector('input[type=number]');
+    const btn = card.querySelector('.add');
+    const key = qty?.id.replace('qty-','');
+    if (!key || !title || !btn) return;
+    names[key]=title;
+    btn.addEventListener('click',()=>{
+      const amount = Number(qty.value);
+      if (!Number.isFinite(amount) || amount <= 0) { alert('దయచేసి సరైన పరిమాణం నమోదు చేయండి.'); return; }
+      cart[key] = (cart[key] || 0) + amount;
+      renderCart();
+      document.getElementById('checkout')?.scrollIntoView({behavior:'smooth',block:'start'});
+    });
+  });
+  function renderCart(){
+    const target=document.getElementById('cartitems');
+    const totalEl=document.getElementById('total');
+    const entries=Object.entries(cart);
+    if (!target) return;
+    if (!entries.length){target.textContent='Your cart is empty.'; totalEl.textContent=''; return;}
+    target.innerHTML='';
+    let total=0, allPriced=true;
+    const ul=document.createElement('ul');
+    entries.forEach(([k,q])=>{
+      const li=document.createElement('li');
+      const price=prices[k];
+      if (price===undefined || price==='') { allPriced=false; li.textContent=`${names[k]} — ${q} kg (ధర నిర్ధారించాలి)`; }
+      else { const line=price*q; total+=line; li.textContent=`${names[k]} — ${q} kg × ₹${price} = ₹${line.toFixed(2)}`; }
+      ul.appendChild(li);
+    });
+    target.appendChild(ul);
+    totalEl.textContent=allPriced ? 'మొత్తం: ₹'+total.toFixed(2) : 'తుది ధర షాప్ నిర్ధారిస్తుంది';
+  }
+  const orderBtn = document.querySelector('#checkout .btn');
+  if(orderBtn) orderBtn.addEventListener('click',()=>{
+    if(!Object.keys(cart).length){alert('ముందుగా కూరగాయలను కార్ట్‌లో చేర్చండి.');return;}
+    const customer=document.getElementById('customer').value.trim();
+    const phone=document.getElementById('phone').value.trim();
+    const address=document.getElementById('address').value.trim();
+    if(!customer || !phone || !address){alert('దయచేసి పేరు, ఫోన్ నంబర్, పూర్తి అడ్రస్ నమోదు చేయండి.');return;}
+    const payment=document.querySelector('input[name="payment"]:checked')?.value || 'Cash on Delivery';
+    let lines=Object.entries(cart).map(([k,q])=>{
+      const p=prices[k];
+      return `${names[k]}: ${q} kg`+(p!==undefined ? ` @ ₹${p}/kg` : ' (price to confirm)');
+    });
+    const msg=`Hello Ramakrishna Fresh Vegetables, I want to place an order.%0AName: ${encodeURIComponent(customer)}%0APhone: ${encodeURIComponent(phone)}%0AAddress: ${encodeURIComponent(address)}%0AItems:%0A${encodeURIComponent(lines.join('\n'))}%0APayment: ${encodeURIComponent(payment)}`;
+    window.open('https://wa.me/919492684402?text='+msg,'_blank');
+  });
+
+  // Language switch for all elements with data-en/data-te
+  const langButtons=document.querySelectorAll('.lang button');
+  langButtons.forEach((button,index)=>button.addEventListener('click',()=>{
+    const lang=index===1?'te':'en';
+    document.documentElement.lang=lang;
+    document.querySelectorAll('[data-en][data-te]').forEach(el=>{el.textContent=el.getAttribute('data-'+lang);});
+  }));
+})();
+</script>
+
+</body></html>
